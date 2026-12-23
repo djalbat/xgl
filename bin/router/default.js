@@ -1,8 +1,7 @@
 "use strict";
 
-const express = require("express");
-
-const { createLiveReloadHandler } = require("lively-cli");
+const { Router } = require("subservience"),
+      { createLiveReloadHandler } = require("lively-cli");
 
 const imageMapHandler = require("../handler/imageMap"),
       indexPageHandler = require("../handler/page/index"),
@@ -11,7 +10,7 @@ const imageMapHandler = require("../handler/imageMap"),
 const { WATCH_PATTERN } = require("../constants"),
       { LIVE_RELOAD_PATH, IMAGE_MAP_PATH, INDEX_PAGE_PATH, EXAMPLE_PAGE_PATH } = require("../paths");
 
-const defaultRouter = express.Router(),
+const defaultRouter = new Router(),
       liveReloadHandler = createLiveReloadHandler(WATCH_PATTERN);
 
 defaultRouter.get(LIVE_RELOAD_PATH, liveReloadHandler);

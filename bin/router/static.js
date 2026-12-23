@@ -1,9 +1,9 @@
 "use strict";
 
-const express = require("express");
+const { StaticRouter } = require("subservience");
 
 const { STATIC_DIRECTORY_PATH } = require("../constants");
 
-const staticRouter = express.static(STATIC_DIRECTORY_PATH);
+const staticRouter = new StaticRouter(STATIC_DIRECTORY_PATH);
 
 module.exports = staticRouter;
